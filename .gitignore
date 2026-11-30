@@ -11,12 +11,11 @@ venv/
 .env
  
 # ── Terraform ────────────────────────────────────────
-# CRITIQUE : terraform.tfvars contient tes secrets Oracle
-infra/terraform/.terraform/
-infra/terraform/terraform.tfstate
-infra/terraform/terraform.tfstate.backup
-infra/terraform/terraform.tfvars
-infra/terraform/.terraform.lock.hcl
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan
  
 # ── Docker ───────────────────────────────────────────
 .docker/
