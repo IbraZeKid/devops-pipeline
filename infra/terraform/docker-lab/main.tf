@@ -12,8 +12,12 @@ terraform {
 provider "docker" {}
 
 resource "docker_image" "nginx" {
-  name         = "nginx:latest"
+  name         = var.image
   keep_locally = false
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 resource "docker_container" "web" {
@@ -23,5 +27,12 @@ resource "docker_container" "web" {
   ports {
     internal = 80
     external = var.external_port
+  }
+
+  lifecycle {
+    postcondition {
+      condition     = length(self.network_data) > 0 && self.network_data[0].ip_address != ""
+      error_message = "Le conteneur ${var.container_name} n'a pas obtenu d'adresse IP : il n'a pas démarré correctement."
+    }
   }
 }
